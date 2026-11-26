@@ -1,7 +1,7 @@
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import get_list_or_404, get_object_or_404, render
 from utils.recipes.factory import make_recipe
-from .models import Recipe
+from recipes.models import Recipe
 
 
 def home(request):
@@ -25,10 +25,12 @@ def category(request, category_id):
 
 
 def recipe(request, id):
-    recipe = Recipe.objects.filter(
+    recipe = get_object_or_404(
+        Recipe,
         pk=id,
         is_published=True,
-    ).order_by('-id').first()
+    )
+
     return render(request, 'recipes/pages/recipe-view.html', context={
         'recipe': recipe,
         'is_detail_page': True,
